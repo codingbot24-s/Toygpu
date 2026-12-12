@@ -8,3 +8,18 @@ share is so i can see the locally builded kernel modules on guest via qemus 9p
 umd user mode driver
 kmd kernel mode driver
 buildroot provide us with filesystem and other utils
+
+## Layout
+
+| Folder | Tracked in git | Purpose |
+|---|---|---|
+| `qemu/` | no (ignored) | QEMU source and build tree; our virtual GPU device will be added here |
+| `kernel/` | no (ignored) | Linux kernel source and build tree for the guest |
+| `buildroot/` | no (ignored) | Buildroot, which builds the guest root filesystem (initramfs) |
+| `rootfs-overlay/` | yes | Files copied into the guest rootfs (e.g. the 9p share mount script) |
+| `kmd/` | yes | Kernel mode driver code (`kmd/hello/` is the test module) |
+| `umd/` | yes | User mode driver and test apps |
+| `scripts/` | yes | Helper scripts; `scripts/run-vm.sh` rebuilds and boots the VM |
+| `build/` | no (contents ignored) | Build outputs |
+| `docs/` | yes | Notes and documentation |
+| `share/` | no (ignored) | Host folder shared into the guest at `/mnt/host` over 9p |

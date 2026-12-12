@@ -1,6 +1,23 @@
+# Downloaded upstream sources and their build trees
+/qemu/
+/kernel/
+/buildroot/
 
-./qemu*
-./kernel*
-./buildroot*
-./share*
-./rootfs-overlay*
+# Host <-> guest 9p shared folder (runtime copies only)
+/share/
+
+# Build outputs (keep the folder itself)
+/build/*
+!/build/.gitkeep
+
+# Kernel module build artifacts
+*.o
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+.*.cmd
+*.cmd
+modules.order
+Module.symvers
+.tmp_versions/

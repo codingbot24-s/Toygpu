@@ -1,0 +1,13 @@
+#!/bin/sh
+
+case "$1" in
+    start)
+        mkdir -p /mnt/host &&
+            mount -t 9p -o trans=virtio,version=9p2000.L hostshare /mnt/host
+        ;;
+    stop)
+        if grep -q ' /mnt/host 9p ' /proc/mounts; then
+            umount /mnt/host
+        fi
+        ;;
+esac
