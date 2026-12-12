@@ -1,3 +1,6 @@
 
 ./qemu*
 ./kernel*
+./buildroot*
+./share*
+./rootfs-overlay*

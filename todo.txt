@@ -1,5 +1,2 @@
 
-
-TODO: setup the build scripts --
-TODO: Build output dirs  --
-
+all the todo is complete for now
