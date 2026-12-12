@@ -23,3 +23,12 @@ buildroot provide us with filesystem and other utils
 | `build/` | no (contents ignored) | Build outputs |
 | `docs/` | yes | Notes and documentation |
 | `share/` | no (ignored) | Host folder shared into the guest at `/mnt/host` over 9p |
+
+## Versions
+
+| Component | Version | Notes |
+|---|---|---|
+| QEMU | 11.1.4 (stable) | `qemu/qemu-11.1.4`, built with `--target-list=x86_64-softmmu --enable-kvm --enable-gtk --enable-opengl --enable-virtfs` (debug build) |
+| Guest Linux kernel | 7.3.8 | `kernel/linux-7.3.8` |
+| Buildroot | 2026.11 | `buildroot/buildroot-2026.11` |
+| Host GPU | see `docs/host-gpu.md` | AMD Renoir iGPU, RADV |

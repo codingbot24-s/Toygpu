@@ -2,7 +2,7 @@
 set -euo pipefail
 
 project=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-qemu_build="$project/qemu/qemu-11.2.0-rc3/build"
+qemu_build="$project/qemu/qemu-11.1.4/build"
 kernel="$project/kernel/linux-7.3.8"
 buildroot="$project/buildroot/buildroot-2026.11"
 rootfs="$buildroot/output/images/rootfs.cpio"
