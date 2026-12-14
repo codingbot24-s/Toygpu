@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: saafromcachypc <primecoder8@gmail.com>
+Date: Mon, 14 Dec 2026 16:02:12 +0530
+Subject: [PATCH] hw/misc: add toygpu device placeholder
+
+Empty source file for the Toy GPU PCI device. Not built yet.
+---
+ hw/misc/toygpu.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+ create mode 100644 hw/misc/toygpu.c
+
+diff --git a/hw/misc/toygpu.c b/hw/misc/toygpu.c
+new file mode 100644
+index 000000000..5486b17a5
+--- /dev/null
++++ b/hw/misc/toygpu.c
+@@ -0,0 +1,8 @@
++/*
++ * Toy GPU: a learning virtual GPU PCI device.
++ *
++ * The guest-visible interface (PCI identity, BAR0 registers, error and
++ * reset behaviour) is defined in docs/device-spec.md of the toy-gpu repo.
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */

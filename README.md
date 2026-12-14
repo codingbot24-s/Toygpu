@@ -19,6 +19,7 @@ buildroot provide us with filesystem and other utils
 | `rootfs-overlay/` | yes | Files copied into the guest rootfs (e.g. the 9p share mount script) |
 | `kmd/` | yes | Kernel mode driver code (`kmd/hello/` is the test module) |
 | `umd/` | yes | User mode driver and test apps |
+| `patches/qemu/` | yes | Our QEMU changes as a patch series (see `docs/qemu-workflow.md`) |
 | `scripts/` | yes | Helper scripts; `scripts/run-vm.sh` rebuilds and boots the VM |
 | `build/` | no (contents ignored) | Build outputs |
 | `docs/` | yes | Notes and documentation |
