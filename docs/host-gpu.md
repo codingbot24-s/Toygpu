@@ -1,6 +1,6 @@
 # Host GPU
 
-The GPU on the host that our QEMU device will render with (Option B: guest commands → QEMU device → host Vulkan → this GPU).
+which gpu i was using and its api and umd and kmd just this nothing more
 
 Recorded 2026-12-12 with `vulkaninfo --summary`.
 

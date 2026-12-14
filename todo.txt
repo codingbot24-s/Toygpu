@@ -1,2 +1,106 @@
+PHASE 1: THE VIRTUAL PCI DEVICE
+===============================
 
-all the todo is complete for now
+
+TASK 3: DEVICE SKELETON
+-----------------------
+[ ] 3.1 Register the device type: in hw/misc/toygpu.c create a QEMU device
+        type named "toygpu" that is a conventional PCI device.
+[ ] 3.2 PCI identity: set vendor ID, device ID, revision, class code,
+        subsystem vendor and subsystem ID. Use a vendor/device pair that no
+        Linux driver already claims (remember the 1af4 problem).
+[ ] 3.3 Category and description: put the device in a sensible category and
+        give it a short description.
+[ ] 3.4 Build wiring: add the device to QEMU's Kconfig and meson so it builds
+        only when PCI is available, and make sure it is enabled for x86_64.
+[ ] 3.5 Build: build qemu-system-x86_64 with no warnings from your file.
+
+PASS: "toygpu" appears in -device help with your description and category;
+      listing its properties doesn't crash; no warnings from your file.
+
+
+TASK 4: VISIBLE IN THE GUEST
+----------------------------
+[ ] 4.1 Attach it: add the device to the VM in scripts/run-vm.sh.
+[ ] 4.2 Boot: boot the guest.
+[ ] 4.3 Inspect: in the guest, look at the device with the PCI tools.
+
+PASS: lspci in the guest shows your device with exactly the vendor, device,
+      revision, class and subsystem IDs you set, and no guest driver has
+      claimed it.
+
+
+TASK 5: BAR0 WITH IDENTIFICATION REGISTERS
+------------------------------------------
+[ ] 5.1 Create the register region: give the device a memory-mapped (MMIO)
+        region with a size you choose, and register it as BAR0.
+[ ] 5.2 Read handler: implement reads for the region.
+[ ] 5.3 ID register: a fixed magic constant of your choice at offset 0x00.
+[ ] 5.4 Version register: a device version value at offset 0x04.
+[ ] 5.5 Read it from the guest: read both registers through BAR0 from guest
+        userspace, using a tool or a small program you write that maps the BAR.
+
+PASS: lspci -v shows BAR0 as a memory region of your chosen size, and
+      reading offsets 0x00 and 0x04 from the guest returns your magic and
+      version values.
+
+
+TASK 6: READ/WRITE REGISTERS AND BAD ACCESSES
+---------------------------------------------
+[ ] 6.1 Write handler: implement writes for the region.
+[ ] 6.2 Scratch register: a read/write register; whatever the guest writes,
+        it reads back.
+[ ] 6.3 Status register: a read-only register with at least one meaningful
+        bit (for example "ready").
+[ ] 6.4 Access rules: decide the allowed access width and alignment (for
+        example 32-bit aligned only), and enforce it.
+[ ] 6.5 Bad accesses: handle all four cases on purpose:
+          - write to a read-only register
+          - read or write at an undefined offset
+          - wrong access size
+          - unaligned access
+        Each one is logged as a guest error and must not crash QEMU or
+        corrupt any register.
+[ ] 6.6 Test from the guest: trigger every case from guest userspace.
+
+PASS: the scratch register keeps whatever you write; writing to magic,
+      version or status doesn't change them; each bad-access case produces a
+      guest-error log line in QEMU and QEMU keeps running.
+
+
+TASK 7: TRACING
+---------------
+[ ] 7.1 Trace events: add QEMU trace events for register reads and writes
+        (offset, size, value).
+[ ] 7.2 Enable them: run the VM with your trace events turned on.
+[ ] 7.3 Watch: do some register accesses from the guest and watch them appear.
+
+PASS: every guest read and write of BAR0 shows up as a trace line with the
+      correct offset, size and value; with tracing off nothing is printed.
+
+
+TASK 8: RESET BEHAVIOUR
+-----------------------
+[ ] 8.1 Reset handler: give the device a reset function that puts every
+        register back to its initial value.
+[ ] 8.2 Dirty the state: from the guest, write a value to the scratch
+        register (and cause an error if you track error state).
+[ ] 8.3 Reset the VM: reset it without restarting QEMU (QEMU monitor, or
+        reboot the guest).
+[ ] 8.4 Verify: read the registers again after the guest comes back.
+
+PASS: after a VM reset the scratch register (and any error state) is back
+      to its initial value, while magic and version are unchanged.
+
+
+WRAP-UP (DO THIS LAST)
+----------------------
+[ ] 9.1 Commit in the QEMU tree: commit your device work in qemu/qemu-11.1.4
+        (one commit or several).
+[ ] 9.2 Export: run scripts/qemu-patches.sh export, then commit patches/qemu/
+        and your run-vm.sh changes in toy-gpu.
+[ ] 9.3 Your spec: write your device spec in docs/ describing what you
+        built: IDs, BAR, registers, error and reset behaviour.
+
+PASS: both repos have a clean git status; the patches apply to a fresh
+      QEMU 11.1.4 and build; the spec matches the code.
